@@ -16,6 +16,19 @@ import shotDitolak from './assets/14-ditolak-alert.png';
 import shotAjukanUlang from './assets/15-ajukan-ulang.png';
 import shotDisetujui from './assets/16-disetujui.png';
 import shotGantiAkun from './assets/17-ganti-akun.png';
+import shotDashboard from './assets/20-dashboard.png';
+import shotPortalAduan from './assets/21-portal-aduan.png';
+import shotDaftarAduan from './assets/22-daftar-aduan.png';
+import shotKunci from './assets/23-kunci-konfirmasi.png';
+import shotTerkunci from './assets/24-daftar-terkunci.png';
+import shotDetailAduan from './assets/25-form-detail.png';
+import shotTindakLanjut from './assets/26-form-tindak-lanjut.png';
+import shotSuratRekomendasi from './assets/27-surat-rekomendasi.png';
+import shotPilihStatus from './assets/28-status-kosong.png';
+import shotStatusTolak from './assets/29-status-ditolak.png';
+import shotStatusEskalasi from './assets/30-status-eskalasi.png';
+import shotKonfirmasiStatus from './assets/32-konfirmasi-status.png';
+import shotAduanSelesai from './assets/33-daftar-selesai.png';
 
 export const design: DesignSystem = {
   palette: { bg: '#ffffff', text: '#0b2545', accent: '#0b6bb5' },
@@ -627,6 +640,313 @@ const GantiAkun: Page = () => (
   </div>
 );
 
+/* ---------- Modul 02 · Kelola Aduan ---------- */
+
+const KELOLA = '/kelola-pengaduan';
+const FORM_ADUAN = '/kelola-pengaduan/form/…?tipe=pengaduan';
+
+const JenisCard = ({ label, sub }: { label: string; sub: string }) => (
+  <div
+    style={{
+      flex: 1,
+      borderRadius: 'var(--osd-radius)',
+      border: `2px solid ${line}`,
+      padding: '36px 36px',
+      background: '#fff',
+    }}
+  >
+    <div style={{ fontSize: 36, fontWeight: 800, lineHeight: 1.2 }}>{label}</div>
+    <div style={{ marginTop: 12, fontSize: 26, color: muted, lineHeight: 1.4 }}>{sub}</div>
+  </div>
+);
+
+const StatusCard = ({ tone, title, line1, line2 }: { tone: string; title: string; line1: string; line2: string }) => (
+  <div
+    style={{
+      flex: 1,
+      borderRadius: 'var(--osd-radius)',
+      border: `2px solid ${line}`,
+      borderTop: `10px solid ${tone}`,
+      padding: '40px 40px',
+    }}
+  >
+    <div style={{ fontSize: 44, fontWeight: 800, color: tone, lineHeight: 1.15 }}>{title}</div>
+    <div style={{ marginTop: 28, fontSize: 30, lineHeight: 1.5 }}>{line1}</div>
+    <div style={{ marginTop: 8, fontSize: 30, lineHeight: 1.5, color: muted }}>{line2}</div>
+  </div>
+);
+
+const ModulKelolaAduan: Page = () => (
+  <div style={{ ...fill, padding: '0 160px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--osd-accent)', letterSpacing: '0.16em' }}>
+      MODUL 02
+    </div>
+    <h2
+      style={{
+        margin: '24px 0 0',
+        fontFamily: 'var(--osd-font-display)',
+        fontSize: 112,
+        fontWeight: 800,
+        lineHeight: 1.1,
+        letterSpacing: '-0.02em',
+      }}
+    >
+      Kelola Aduan
+    </h2>
+    <p style={{ margin: '24px 0 0', fontSize: 36, color: muted }}>
+      Satgas Kab/Kota menangani aduan dari wilayahnya.
+    </p>
+    <div style={{ display: 'flex', gap: 28, marginTop: 110 }}>
+      <FlowItem n="01" label="Dashboard" />
+      <FlowItem n="02" label="Menu Kelola Aduan" />
+      <FlowItem n="03" label="Kunci aduan" />
+      <FlowItem n="04" label="Isi tindak lanjut" />
+      <FlowItem n="05" label="Pilih status" />
+    </div>
+    <PageNo />
+  </div>
+);
+
+const SatuMekanisme: Page = () => (
+  <div style={{ ...fill, padding: '0 160px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--osd-accent)', letterSpacing: '0.16em' }}>
+      4 JENIS PENGADUAN
+    </div>
+    <h2
+      style={{
+        margin: '24px 0 0',
+        fontFamily: 'var(--osd-font-display)',
+        fontSize: 88,
+        fontWeight: 800,
+        lineHeight: 1.1,
+        letterSpacing: '-0.02em',
+      }}
+    >
+      Cara penanganannya <span style={{ color: 'var(--osd-accent)' }}>sama</span>
+    </h2>
+    <div style={{ display: 'flex', gap: 32, marginTop: 72 }}>
+      <JenisCard label="Pengaduan PTK" sub="Diajukan PTK sendiri" />
+      <JenisCard label="Keluarga" sub="Diajukan keluarga PTK" />
+      <JenisCard label="Pihak Kuasa" sub="Diwakilkan pihak kuasa" />
+      <JenisCard label="Sekelompok PTK" sub="Lebih dari satu PTK" />
+    </div>
+    <div style={{ marginTop: 64 }}>
+      <InfoNote>Contoh di modul ini memakai Pengaduan PTK</InfoNote>
+    </div>
+    <PageNo />
+  </div>
+);
+
+const Dashboard: Page = () => (
+  <div style={fill}>
+    <StepHeader n="01" title="Dashboard" sub="Setelah login, klik menu Kelola Aduan" />
+    <ShotArea>
+      <Browser src={shotDashboard} path="/dashboard">
+        <Highlight x1={329} y1={612} x2={724} y2={882} label="Jumlah aduan" place="top" align="start" />
+        <Highlight x1={18} y1={340} x2={272} y2={386} />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const PortalAduan: Page = () => (
+  <div style={fill}>
+    <StepHeader
+      n="02"
+      title="Pilih jenis aduan"
+      sub="Klik Lihat Data pada jenis aduan"
+      aside={<InfoNote>Langkah berikutnya sama untuk ke-4 jenis</InfoNote>}
+    />
+    <ShotArea>
+      <Browser src={shotPortalAduan} path="/kelola-pengaduan/portal">
+        <Highlight x1={318} y1={216} x2={1572} y2={508} />
+        <Highlight x1={344} y1={439} x2={586} y2={482} label="Lihat Data" place="bottom" align="start" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const DaftarAduan: Page = () => (
+  <div style={fill}>
+    <StepHeader
+      n="03"
+      title="Daftar aduan masuk"
+      sub="Aduan dari wilayah Kab/Kota Anda"
+      aside={<InfoNote>Kunci maks. 3 hari kerja sejak aduan diajukan</InfoNote>}
+    />
+    <ShotArea>
+      <Browser src={shotDaftarAduan} path={`${KELOLA}?tipe=pengaduan`}>
+        <Highlight {...WIDE} x1={404} y1={496} x2={664} y2={548} label="Tenggat kunci" place="bottom" align="start" />
+        <Highlight {...WIDE} x1={1748} y1={473} x2={1800} y2={521} label="Kunci aduan" place="bottom" align="end" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const KunciAduan: Page = () => (
+  <div style={fill}>
+    <StepHeader n="03" title="Kunci aduan" sub="Aduan ditangani atas nama Anda" />
+    <ShotArea>
+      <Browser src={shotKunci} path={`${KELOLA}?tipe=pengaduan`}>
+        <Highlight {...WIDE} x1={854} y1={651} x2={979} y2={707} label="Klik Ya, Kunci!" place="left" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const AduanTerkunci: Page = () => (
+  <div style={fill}>
+    <StepHeader n="03" title="Aduan terkunci" sub="Status berubah, tombol Tindak Lanjut muncul" />
+    <ShotArea>
+      <Browser src={shotTerkunci} path={`${KELOLA}?tipe=pengaduan`}>
+        <Highlight {...WIDE} x1={1472} y1={474} x2={1666} y2={524} />
+        <Highlight {...WIDE} x1={1681} y1={473} x2={1733} y2={521} label="Tindak Lanjut" place="bottom" align="end" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const DetailAduan: Page = () => (
+  <div style={fill}>
+    <StepHeader n="04" title="Pelajari data aduan" sub="Data pengaduan & identitas pengadu (hanya baca)" />
+    <ShotArea>
+      <Browser src={shotDetailAduan} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={336} y1={280} x2={1874} y2={704} />
+        <Highlight {...WIDE} x1={336} y1={744} x2={1874} y2={1020} />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const TindakLanjut: Page = () => (
+  <div style={fill}>
+    <StepHeader n="04" title="Isi tindak lanjut" sub="Lengkapi semua isian, lalu Simpan Draft" />
+    <ShotArea>
+      <Browser src={shotTindakLanjut} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={320} y1={405} x2={1884} y2={447} label="1  Metode komunikasi" place="top" align="end" />
+        <Highlight {...WIDE} x1={850} y1={462} x2={1884} y2={700} label="2  Kesimpulan" place="inside" />
+        <Highlight {...WIDE} x1={850} y1={713} x2={1884} y2={951} label="3  Rekomendasi & tindak lanjut" place="inside" />
+        <Highlight {...WIDE} x1={314} y1={955} x2={1896} y2={996} label="4  Simpan Draft" place="inside" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const SuratRekomendasi: Page = () => (
+  <div style={fill}>
+    <StepHeader
+      n="04"
+      title="Unduh Surat Rekomendasi"
+      sub="Tombol muncul setelah draft tersimpan"
+      aside={<InfoNote>Dokumen pendukung tindak lanjut aduan</InfoNote>}
+    />
+    <ShotArea>
+      <Browser src={shotPilihStatus} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={712} y1={673} x2={1498} y2={718} label="Klik untuk unduh" place="left" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const SuratRekomendasiPdf: Page = () => (
+  <div style={fill}>
+    <StepHeader n="04" title="Surat Rekomendasi Satgas" sub="Terbuka sebagai PDF di tab baru, siap diunduh" />
+    <ShotArea>
+      <Browser src={shotSuratRekomendasi} path={`${KELOLA}/export-surat-rekomendasi/…`}>
+        <Highlight x1={600} y1={100} x2={1300} y2={190} />
+        <Highlight x1={1480} y1={10} x2={1512} y2={46} label="Unduh" place="bottom" align="end" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const PilihStatus: Page = () => (
+  <div style={fill}>
+    <StepHeader n="05" title="Pilih status penanganan" sub="Isi setelah penanganan pengaduan telah dilakukan (di luar sistem)" />
+    <ShotArea>
+      <Browser src={shotPilihStatus} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={850} y1={798} x2={1885} y2={841} label="1  Upload keputusan (PDF, maks. 2 MB)" place="inside" />
+        <Highlight {...WIDE} x1={780} y1={970} x2={1430} y2={1015} label="2  Pilih status" place="right" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const TigaStatus: Page = () => (
+  <div style={{ ...fill, padding: '0 160px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <div style={{ fontSize: 30, fontWeight: 700, color: 'var(--osd-accent)', letterSpacing: '0.16em' }}>LANGKAH 05</div>
+    <h2
+      style={{
+        margin: '24px 0 0',
+        fontFamily: 'var(--osd-font-display)',
+        fontSize: 96,
+        fontWeight: 800,
+        lineHeight: 1.1,
+        letterSpacing: '-0.02em',
+      }}
+    >
+      Tiga pilihan status
+    </h2>
+    <div style={{ display: 'flex', gap: 36, marginTop: 80 }}>
+      <StatusCard tone="#1f8a4c" title="Selesai" line1="Aduan tuntas di Kab/Kota" line2="Cukup PDF keputusan" />
+      <StatusCard tone="#c0392b" title="Ditolak" line1="Wajib pilih kategori" line2="Mis. laporan tidak lengkap" />
+      <StatusCard tone="#0b6bb5" title="Ke Kementerian" line1="Wajib isi laporan" line2="Pengadu yang meneruskan" />
+    </div>
+    <PageNo />
+  </div>
+);
+
+const StatusDitolak: Page = () => (
+  <div style={fill}>
+    <StepHeader n="05" title="Jika ditolak" sub="Pilih kategori alasan penolakan" />
+    <ShotArea>
+      <Browser src={shotStatusTolak} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={917} y1={671} x2={1058} y2={716} />
+        <Highlight {...WIDE} x1={342} y1={856} x2={1868} y2={906} label="Kategori laporan" place="top" align="end" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const StatusEskalasi: Page = () => (
+  <div style={fill}>
+    <StepHeader n="05" title="Perlu penanganan Kementerian" sub="Tulis laporan untuk Satgas Kementerian" />
+    <ShotArea>
+      <Browser src={shotStatusEskalasi} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={1056} y1={456} x2={1430} y2={501} />
+        <Highlight {...WIDE} x1={342} y1={642} x2={1868} y2={904} label="Laporan pengaduan" place="inside" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const KonfirmasiStatus: Page = () => (
+  <div style={fill}>
+    <StepHeader
+      n="05"
+      title="Konfirmasi"
+      sub="Klik Konfirmasi, lalu Ya, Konfirmasi"
+      aside={<InfoNote>Pengadu menerima email perubahan status</InfoNote>}
+    />
+    <ShotArea>
+      <Browser src={shotKonfirmasiStatus} path={FORM_ADUAN}>
+        <Highlight {...WIDE} x1={924} y1={634} x2={1083} y2={688} label="Ya, Konfirmasi" place="right" />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
+const AduanSelesai: Page = () => (
+  <div style={fill}>
+    <StepHeader n="05" title="Status diperbarui" sub="Contoh: Diselesaikan Satgas Kabupaten" />
+    <ShotArea>
+      <Browser src={shotAduanSelesai} path={`${KELOLA}?tipe=pengaduan`}>
+        <Highlight {...WIDE} x1={1512} y1={473} x2={1712} y2={524} />
+      </Browser>
+    </ShotArea>
+  </div>
+);
+
 export const meta: SlideMeta = {
   title: 'Perlindungan PTK',
   createdAt: '2026-12-11T07:52:35.556Z',
@@ -651,4 +971,21 @@ export default [
   AjukanUlang,
   Disetujui,
   GantiAkun,
+  ModulKelolaAduan,
+  SatuMekanisme,
+  Dashboard,
+  PortalAduan,
+  DaftarAduan,
+  KunciAduan,
+  AduanTerkunci,
+  DetailAduan,
+  TindakLanjut,
+  SuratRekomendasi,
+  SuratRekomendasiPdf,
+  PilihStatus,
+  TigaStatus,
+  StatusDitolak,
+  StatusEskalasi,
+  KonfirmasiStatus,
+  AduanSelesai,
 ] satisfies Page[];
